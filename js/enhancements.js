@@ -1,7 +1,7 @@
 /**
  * ============================================================
  *  BIRTHDAY ENHANCEMENTS — enhancements.js
- *  Adds: Three.js 3D background · canvas-confetti · GLightbox
+ *  Adds: Three.js 3D background · canvas-confetti
  *        GSAP hero entrance · navbar brand reveal
  *  Loaded AFTER script.js — all CDNs already available.
  * ============================================================
@@ -162,12 +162,11 @@ function initThreeBackground() {
 
 /* ============================================================
    CANVAS-CONFETTI — Elegant birthday burst
-   Triggered on page load (gentle) + confetti button (full burst)
+   Triggered on page load for a brief celebration
 ============================================================ */
 function initConfetti() {
   if (typeof confetti === 'undefined') return;
 
-  /* Palette matches the site's rose/gold/purple scheme */
   const colors = ['#4fc3f7', '#90caf9', '#5c6bc0', '#e1f5fe', '#b3e5fc', '#e3f2fd'];
 
   /* --- Page-load: soft gentle shower after intro fades --- */
@@ -204,103 +203,8 @@ function initConfetti() {
     }());
   }
 
-  /* --- Button: festive full burst from center --- */
-  function celebrationBurst() {
-    // First pop — wide spread
-    confetti({
-      particleCount: 80,
-      spread:        100,
-      origin:        { y: 0.55 },
-      colors,
-      shapes:        ['circle', 'square', 'star'],
-      scalar:        1.1,
-      gravity:       0.8,
-      ticks:         300,
-    });
-
-    // Second pop — tight high burst with hearts-like big particles
-    setTimeout(() => {
-      confetti({
-        particleCount: 60,
-        spread:        60,
-        origin:        { y: 0.6 },
-        colors:        ['#4fc3f7', '#b3e5fc', '#e1f5fe'],
-        shapes:        ['circle'],
-        scalar:        1.4,
-        gravity:       0.5,
-        ticks:         350,
-      });
-    }, 180);
-
-    // Third — golden rain from top
-    setTimeout(() => {
-      confetti({
-        particleCount: 40,
-        angle:         90,
-        spread:        200,
-        origin:        { x: 0.5, y: 0 },
-        colors:        ['#90caf9', '#e3f2fd', '#f0f8ff'],
-        shapes:        ['square'],
-        scalar:        0.7,
-        gravity:       1.2,
-        ticks:         280,
-        startVelocity: 20,
-      });
-    }, 350);
-  }
-
   /* Trigger gentle shower after intro disappears (~3.8s) */
   setTimeout(gentleShower, 3800);
-
-  /* Confetti button */
-  const btn = document.getElementById('confettiBtn');
-  if (btn) {
-    btn.addEventListener('click', () => {
-      celebrationBurst();
-      /* GSAP button pulse feedback */
-      gsap.fromTo(btn,
-        { scale: 0.92 },
-        { scale: 1, duration: 0.5, ease: 'elastic.out(1, 0.4)' }
-      );
-    });
-  }
-}
-
-
-/* ============================================================
-   GLIGHTBOX — Fullscreen image lightbox for gallery
-   Initialised after gallery slides are injected by script.js
-============================================================ */
-function initLightbox() {
-  if (typeof GLightbox === 'undefined') return;
-
-  // Wait for gallery DOM to be injected by script.js
-  const waitForGallery = setInterval(() => {
-    if (document.querySelector('.glightbox')) {
-      clearInterval(waitForGallery);
-
-      const lightbox = GLightbox({
-        selector:      '.glightbox',
-        touchNavigation: true,
-        loop:          true,
-        autoplayVideos: false,
-        openEffect:    'fade',
-        closeEffect:   'fade',
-        slideEffect:   'slide',
-        moreLength:    0,
-        cssEfects: {
-          fade:  { in: 'fadeIn',  out: 'fadeOut'  },
-          slide: { in: 'slideInRight', out: 'slideOutLeft' },
-        },
-        svg: {
-          // Use elegant custom close / arrow icons
-          close: '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>',
-          next:  '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><polyline points="9 18 15 12 9 6"/></svg>',
-          prev:  '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><polyline points="15 18 9 12 15 6"/></svg>',
-        },
-      });
-    }
-  }, 300);
 }
 
 
@@ -387,39 +291,6 @@ function initEnhancedAnimations() {
      inside initScrollAnimations(). Having two gsap.from() on the same element
      creates conflicting animations that can leave opacity stuck at 0. --- */
 
-  /* --- Confetti button: pulsing glow on scroll enter --- */
-  const confettiBtn = document.getElementById('confettiBtn');
-  if (confettiBtn) {
-    ScrollTrigger.create({
-      trigger: confettiBtn,
-      start: 'top 85%',
-      onEnter: () => {
-        gsap.fromTo(confettiBtn,
-          { scale: 0.7, opacity: 0 },
-          { scale: 1, opacity: 1, duration: 0.8, ease: 'elastic.out(1, 0.5)' }
-        );
-      },
-    });
-  }
-
-  /* --- Gallery section header: split word reveal --- */
-  const galleryTitle = document.querySelector('#gallery .section-title');
-  if (galleryTitle) {
-    const words = galleryTitle.textContent.split(' ');
-    galleryTitle.innerHTML = words.map(w =>
-      `<span class="word-wrap" style="display:inline-block;overflow:hidden;vertical-align:bottom">` +
-      `<span class="word-inner" style="display:inline-block">${w}</span></span>`
-    ).join(' ');
-
-    gsap.from('#gallery .word-inner', {
-      scrollTrigger: { trigger: galleryTitle, start: 'top 85%' },
-      y: '100%',
-      opacity: 0,
-      duration: 0.75,
-      stagger: 0.1,
-      ease: 'power3.out',
-    });
-  }
 }
 
 
