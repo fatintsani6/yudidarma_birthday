@@ -55,6 +55,8 @@
   .btn-luxury { padding: 0.9rem 2rem; }
   .hero-orb-1, .hero-orb-2 { filter: blur(60px); }
   .reason-card { padding: 2rem 1.6rem; }
+  .reason-title { font-size: clamp(1.25rem, 4vw, 1.45rem); }
+  .reason-text { font-size: clamp(1.08rem, 3.5vw, 1.2rem); }
   .finale-glow-ring { width: 300px; height: 300px; }
   .message-final-text { font-size: clamp(1.5rem, 6vw, 2rem); }
 }
@@ -85,7 +87,8 @@
   .hero-script { font-size: clamp(3rem, 15vw, 5rem); }
   .hero-serif  { font-size: clamp(2.2rem, 12vw, 4rem); letter-spacing: 0.2em; padding-left: 0.2em; }
   .hero-name   { font-size: clamp(0.62rem, 3vw, 0.8rem); width: clamp(120px, 70vw, 200px); }
-  .reason-title { font-size: 1.1rem; }
+  .reason-title { font-size: 1.35rem; }
+  .reason-text { font-size: 1.12rem; }
   .message-typewriter-wrap { padding-bottom: 2rem; margin-bottom: 2rem; }
   .typewriter-text { min-height: 5em; font-size: clamp(1.1rem, 5vw, 1.4rem); }
   .wish-item p { font-size: 0.96rem; }
